@@ -5,6 +5,7 @@ IndentPPDirectives: AfterHash
 AlignConsecutiveMacros: true
 AlignEscapedNewlines: Left
 AllowShortFunctionsOnASingleLine: Empty
+AllowShortLambdasOnASingleLine: None
 AlignConsecutiveDeclarations: true
 DerivePointerAlignment: false
 PointerAlignment: Left
