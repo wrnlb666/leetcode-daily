@@ -1,5 +1,5 @@
 #include <string>
-#include <unordered_map>
+#include <vector>
 
 using namespace std;
 
@@ -10,27 +10,18 @@ public:
         if (n == 0) {
             return 0;
         }
-        unordered_map<char, bool> pool{};
+        vector<int> pool(128, -1);
 
-        int left = 0;
+        int left = -1;
         int right = 0;
         int res = 0;
 
-        while (right < n) {
+        for (; right < n; right++) {
             int index = s[right];
-
-            if (pool[index]) {
-                res = max(res, right - left);
-                while (pool[index]) {
-                    pool[s[left]] = false;
-                    left += 1;
-                }
-            } else {
-                pool[index] = true;
-                right += 1;
-            }
+            left = max(left, pool[index]);
+            res = max(res, right - left);
+            pool[index] = right;
         }
-        res = max(res, right - left);
 
         return res;
     }
