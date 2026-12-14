@@ -12,15 +12,14 @@ public:
             return "";
         }
 
-        unordered_map<char, int> tm;
-        unordered_map<char, int> sm;
+        unordered_map<char, int> required;
         for (auto c : t) {
-            tm[c] += 1;
+            required[c] += 1;
         }
 
-        auto valid = [&tm, &sm]() {
-            for (auto& [ch, co] : tm) {
-                if (sm[ch] < co) {
+        auto valid = [&required]() {
+            for (auto& [ch, co] : required) {
+                if (co > 0) {
                     return false;
                 }
             }
@@ -36,7 +35,11 @@ public:
 
         while (right < s.size()) {
             int ch = s[right];
-            sm[ch] += 1;
+            if (required.find(ch) == required.end()) {
+                right += 1;
+                continue;
+            }
+            required[ch] -= 1;
             while (left < right && valid()) {
                 int curr = right - left;
                 if (curr < best) {
@@ -45,7 +48,10 @@ public:
                     res = sv.substr(left + 1, curr);
                 }
                 left += 1;
-                sm[s[left]] -= 1;
+                char lc = s[left];
+                if (required.find(lc) != required.end()) {
+                    required[lc] += 1;
+                }
             }
             right += 1;
         }
