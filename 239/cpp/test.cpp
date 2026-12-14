@@ -1,4 +1,4 @@
-#include <set>
+#include <queue>
 #include <vector>
 
 using namespace std;
@@ -6,18 +6,20 @@ using namespace std;
 class Solution {
 public:
     vector<int> maxSlidingWindow(vector<int>& nums, int k) {
-        multiset<int> window;
-        vector<int>   res;
+        vector<int> res;
 
+        priority_queue<pair<int, int>> pq;
         for (int i = 0; i < k; i++) {
-            window.emplace(nums[i]);
+            pq.emplace(nums[i], i);
         }
-        res.push_back(*window.rbegin());
+        res.push_back(pq.top().first);
 
         for (int i = k; i < nums.size(); i++) {
-            window.emplace(nums[i]);
-            window.erase(window.find(nums[i - k]));
-            res.push_back(*window.rbegin());
+            pq.emplace(nums[i], i);
+            while (pq.top().second <= i - k) {
+                pq.pop();
+            }
+            res.push_back(pq.top().first);
         }
 
         return res;
