@@ -1,4 +1,4 @@
-#include <queue>
+#include <deque>
 #include <vector>
 
 using namespace std;
@@ -8,18 +8,24 @@ public:
     vector<int> maxSlidingWindow(vector<int>& nums, int k) {
         vector<int> res;
 
-        priority_queue<pair<int, int>> pq;
+        deque<int> q;
         for (int i = 0; i < k; i++) {
-            pq.emplace(nums[i], i);
+            while (!q.empty() && nums[i] >= nums[q.back()]) {
+                q.pop_back();
+            }
+            q.emplace_back(i);
         }
-        res.push_back(pq.top().first);
+        res.emplace_back(nums[q.front()]);
 
         for (int i = k; i < nums.size(); i++) {
-            pq.emplace(nums[i], i);
-            while (pq.top().second <= i - k) {
-                pq.pop();
+            while (!q.empty() && nums[i] >= nums[q.back()]) {
+                q.pop_back();
             }
-            res.push_back(pq.top().first);
+            q.emplace_back(i);
+            while (q.front() <= i - k) {
+                q.pop_front();
+            }
+            res.emplace_back(nums[q.front()]);
         }
 
         return res;
